@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCADE VAULT</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --card: #12121a;
+    --border: #2a2a3a;
+    --accent: #00ff88;
+    --accent2: #ff3c6e;
+    --accent3: #7b61ff;
+    --text: #e8e8f0;
+    --muted: #5a5a7a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(123,97,255,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(0,255,136,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Scanline overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  header {
+    padding: 50px 0 40px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 90px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+
+  .logo span {
+    display: block;
+    color: var(--accent);
+    text-shadow: 0 0 30px rgba(0,255,136,0.5);
+  }
+
+  .badge {
+    background: var(--accent2);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  }
+
+  .tagline {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .count {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--accent3);
+    line-height: 1;
+  }
+
+  .count span { font-size: 14px; font-family: 'Space Mono', monospace; color: var(--muted); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    overflow: hidden;
+    text-decoration: none;
+    display: block;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(255,255,255,0.03));
+    pointer-events: none;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,255,136,0.12);
+  }
+
+  .card:hover .card-arrow { opacity: 1; transform: translate(0,0); }
+  .card:hover .card-icon { opacity: 0.15; transform: scale(1.1); }
+
+  .card-thumb {
+    height: 7px;
+    width: 100%;
+  }
+
+  .card-body {
+    padding: 20px 22px 22px;
+  }
+
+  .card-tag {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-tag::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(0,255,136,0.3);
+    padding: 8px 16px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .card:hover .card-btn {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .card-icon {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    font-size: 52px;
+    opacity: 0.06;
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .card-arrow {
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  /* Color themes per card */
+  .c1 .card-thumb { background: linear-gradient(90deg, #ff3c6e, #ff8c42); }
+  .c1 .card-tag { color: #ff3c6e; }
+  .c1:hover { border-color: #ff3c6e; box-shadow: 0 8px 30px rgba(255,60,110,0.12); }
+  .c1:hover .card-btn { background: #ff3c6e; color: #fff; border-color: #ff3c6e; }
+  .c1 .card-btn { color: #ff3c6e; border-color: rgba(255,60,110,0.3); }
+
+  .c2 .card-thumb { background: linear-gradient(90deg, #7b61ff, #c06cff); }
+  .c2 .card-tag { color: #7b61ff; }
+  .c2:hover { border-color: #7b61ff; box-shadow: 0 8px 30px rgba(123,97,255,0.12); }
+  .c2:hover .card-btn { background: #7b61ff; color: #fff; border-color: #7b61ff; }
+  .c2 .card-btn { color: #7b61ff; border-color: rgba(123,97,255,0.3); }
+
+  .c3 .card-thumb { background: linear-gradient(90deg, #00c6ff, #00ff88); }
+  .c3 .card-tag { color: #00c6ff; }
+  .c3:hover { border-color: #00c6ff; box-shadow: 0 8px 30px rgba(0,198,255,0.12); }
+  .c3:hover .card-btn { background: #00c6ff; color: #000; border-color: #00c6ff; }
+  .c3 .card-btn { color: #00c6ff; border-color: rgba(0,198,255,0.3); }
+
+  .c4 .card-thumb { background: linear-gradient(90deg, #ffcc00, #ff8c42); }
+  .c4 .card-tag { color: #ffcc00; }
+  .c4:hover { border-color: #ffcc00; box-shadow: 0 8px 30px rgba(255,204,0,0.12); }
+  .c4:hover .card-btn { background: #ffcc00; color: #000; border-color: #ffcc00; }
+  .c4 .card-btn { color: #ffcc00; border-color: rgba(255,204,0,0.3); }
+
+  .c5 .card-thumb { background: linear-gradient(90deg, #00ff88, #00c6ff); }
+
+  .c6 .card-thumb { background: linear-gradient(90deg, #ff6b6b, #ffd93d); }
+  .c6 .card-tag { color: #ff6b6b; }
+  .c6:hover { border-color: #ff6b6b; box-shadow: 0 8px 30px rgba(255,107,107,0.12); }
+  .c6:hover .card-btn { background: #ff6b6b; color: #fff; border-color: #ff6b6b; }
+  .c6 .card-btn { color: #ff6b6b; border-color: rgba(255,107,107,0.3); }
+
+  .c7 .card-thumb { background: linear-gradient(90deg, #a8ff78, #78ffd6); }
+  .c7 .card-tag { color: #78ffd6; }
+  .c7:hover { border-color: #78ffd6; box-shadow: 0 8px 30px rgba(120,255,214,0.12); }
+  .c7:hover .card-btn { background: #78ffd6; color: #000; border-color: #78ffd6; }
+  .c7 .card-btn { color: #78ffd6; border-color: rgba(120,255,214,0.3); }
+
+  .c8 .card-thumb { background: linear-gradient(90deg, #f953c6, #b91d73); }
+  .c8 .card-tag { color: #f953c6; }
+  .c8:hover { border-color: #f953c6; box-shadow: 0 8px 30px rgba(249,83,198,0.12); }
+  .c8:hover .card-btn { background: #f953c6; color: #fff; border-color: #f953c6; }
+  .c8 .card-btn { color: #f953c6; border-color: rgba(249,83,198,0.3); }
+
+  .c9 .card-thumb { background: linear-gradient(90deg, #43e97b, #38f9d7); }
+  .c9 .card-tag { color: #43e97b; }
+  .c9:hover { border-color: #43e97b; box-shadow: 0 8px 30px rgba(67,233,123,0.12); }
+  .c9:hover .card-btn { background: #43e97b; color: #000; border-color: #43e97b; }
+  .c9 .card-btn { color: #43e97b; border-color: rgba(67,233,123,0.3); }
+
+  /* Game frame modal */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(5,5,10,0.96);
+    flex-direction: column;
+  }
+  .modal.active { display: flex; }
+
+  .modal-bar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    height: 48px;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    flex: 1;
+    color: var(--text);
+  }
+
+  .modal-close {
+    background: var(--accent2);
+    border: none;
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 8px 16px;
+    cursor: pointer;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+    transition: opacity 0.2s;
+  }
+  .modal-close:hover { opacity: 0.8; }
+
+  .modal-frame {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: #000;
+  }
+
+  /* Staggered load animation */
+  .card {
+    opacity: 0;
+    animation: cardIn 0.4s forwards;
+  }
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.10s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.20s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+  .card:nth-child(6) { animation-delay: 0.30s; }
+  .card:nth-child(7) { animation-delay: 0.35s; }
+  .card:nth-child(8) { animation-delay: 0.40s; }
+  .card:nth-child(9) { animation-delay: 0.45s; }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <header>
+    <div class="logo">
+      ARCADE<span>VAULT</span>
+    </div>
+    <div style="margin-left: auto; text-align: right;">
+      <div class="badge">Unblocked</div>
+      <div class="tagline">Games available</div>
+      <div class="count">09 <span>titles</span></div>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <a class="card c1" onclick="openGame('Bank Robbery 2', 'clbankrobbery2.html')">
+      <div class="card-thumb"></div>
+      <div class="card-icon">🏦</div>
+      <div class="card-body">
+        <div class="card-tag">Action</div>
+        <div class="card-title">Bank Robbery 2</div>
+        <div class="card-desc">Plan and execute the perfect heist. Outsmart guards and get away clean.</div>
+        <div class="card-btn">Play Now <span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card c2" onclick="openGame('Top Speed Racing 3D', 'clucds.html')">
+      <div class="card-thumb"></div>
+      <div class="card-icon">🚗</div>
+      <div class="card-body">
+        <div class="card-tag">Racing</div>
+        <div class="card-title">Top Speed Racing 3D</div>
+        <div class="card-desc">High-octane 3D racing. Push your car to the limit across intense tracks.</div>
+        <div class="card-btn">Play Now <span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card c3" onclick="openGame('Slope Plus', 'clslopeplus.html')">
+      <div class="card-thumb"></div>
+      <div class="card-icon">🟢</div>
+      <div class="card-body">
+        <div class="card-tag">Skill</div>
+        <div class="card-title">Slope Plus</div>
+        <div class="card-desc">Roll down an endless slope without falling. How far can you go?</div>
+        <div class="card-btn">Play Now <span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card c4" onclick="openGame('8 Ball Billiards Classic', 'cl8ballclassic.html')">
+      <div class="card-thumb"></div>
+      <div class="card-icon">🎱</div>
+      <div class="card-body">
+        <div class="card-tag">Sports</div>
+        <div class="card-title">8 Ball Classic</div>
+        <div class="card-desc">Classic billiards in your browser. Sink all your balls before your opponent.</div>
+        <div class="card-btn">Play Now <span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card c5" onclick="openGame('Angry Birds', 'clangrybirds.html')">
+      <div class="card-thumb"></div>
+      <div class="card-icon">🐦</div>
+      <div class="card-body">
+        <div class="card-tag">Puzzle</div>
+        <div class="card-title">Angry Birds</div>
+        <div class="card-desc">Launch birds with a slingshot and demolish the pigs' fortresses.</div>
+        <div class="card-btn">Play Now <span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card c6" onclick="openGame('Smash Hit', 'Smash Hit Ripoff.html')">
+      <div class="card-thumb"></div>
+      <div class="card-icon">💎</div>
+      <div class="card-body">
+        <div class="card-tag">Arcade</div>
+        <div class="card-title">Smash Hit</div>
+        <div class="card-desc">Hurl steel balls through a surreal glass world. Shatter everything in sight.</div>
+        <div class="card-btn">Play Now <span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card c7" onclick="openGame('Soccer Random', 'clsoccerrandomgood.html')">
+      <div class="card-thumb"></div>
+      <div class="card-icon">⚽</div>
+      <div class="card-body">
+        <div class="card-tag">Sports</div>
+        <div class="card-title">Soccer Random</div>
+        <div class="card-desc">Chaotic one-button soccer — anything can happen on the pitch!</div>
+        <div class="card-btn">Play Now <span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card c8" onclick="openGame('Rooftop Snipers', 'clrooftopsnipers.html')">
+      <div class="card-thumb"></div>
+      <div class="card-icon">🎯</div>
+      <div class="card-body">
+        <div class="card-tag">Action · 2P</div>
+        <div class="card-title">Rooftop Snipers</div>
+        <div class="card-desc">Shoot your rival off the rooftop. One-on-one showdowns high above the city.</div>
+        <div class="card-btn">Play Now <span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a class="card c9" onclick="openGame('Friday Night Funkin\'', 'clfnfasdf.html')">
+      <div class="card-thumb"></div>
+      <div class="card-icon">🎵</div>
+      <div class="card-body">
+        <div class="card-tag">Rhythm</div>
+        <div class="card-title">Friday Night Funkin'</div>
+        <div class="card-desc">Hit every beat and win her heart. A rhythm battle against the dad.</div>
+        <div class="card-btn">Play Now <span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+  </div>
+
+  <footer>ARCADE VAULT &mdash; All games run locally in your browser</footer>
+</div>
+
+<!-- Game Modal -->
+<div class="modal" id="modal">
+  <div class="modal-bar">
+    <div class="modal-title" id="modal-title">Game</div>
+    <button class="modal-close" onclick="closeGame()">✕ Close</button>
+  </div>
+  <iframe class="modal-frame" id="modal-frame" src="about:blank" allowfullscreen></iframe>
+</div>
+
+<script>
+  function openGame(name, file) {
+    document.getElementById('modal-title').textContent = name;
+    document.getElementById('modal-frame').src = file;
+    document.getElementById('modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeGame() {
+    document.getElementById('modal').classList.remove('active');
+    document.getElementById('modal-frame').src = 'about:blank';
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeGame();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex,nofollow">
+    <title>🎮 Ultimate Game Stash | Unblocked Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* main app shell */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem 2rem;
+        }
+
+        /* header section */
+        .game-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid rgba(75, 130, 255, 0.4);
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #E0F2FE, #3B82F6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h1::before {
+            content: "🎮";
+            font-size: 2rem;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #facc15;
+        }
+
+        .badge {
+            background: #1e293b;
+            padding: 0.3rem 0.9rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #94a3b8;
+            backdrop-filter: blur(2px);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+        }
+
+        /* game grid */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .game-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 0.9rem 0.5rem 0.9rem 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(59,130,246,0.2);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            background: #1e293b;
+            border-color: #3b82f6;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.5);
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #f1f5f9;
+            letter-spacing: -0.2px;
+        }
+
+        .game-dev {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        /* active game panel */
+        .gamezone {
+            background: #010514;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 25px 45px -12px black;
+            border: 1px solid rgba(59,130,246,0.5);
+            transition: all 0.2s;
+        }
+
+        .game-toolbar {
+            background: #0f172ad9;
+            backdrop-filter: blur(12px);
+            padding: 0.7rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .active-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .active-label span:first-child {
+            background: #3b82f6;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        #currentGameName {
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #fff, #90cdf4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .fullscreen-btn {
+            background: #2d3a5e;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.1s linear;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fullscreen-btn:hover {
+            background: #3b82f6;
+            transform: scale(0.97);
+        }
+
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            background: #000000;
+            transition: all 0.2s;
+        }
+
+        .game-iframe {
+            width: 100%;
+            height: 65vh;
+            min-height: 480px;
+            border: none;
+            background: #0a0c14;
+            display: block;
+        }
+
+        .fallback-message {
+            padding: 3rem;
+            text-align: center;
+            color: #94a3b8;
+            background: #0a0f1a;
+        }
+
+        /* mobile adjustments */
+        @media (max-width: 700px) {
+            .app-container {
+                padding: 0.8rem;
+            }
+            .game-iframe {
+                height: 55vh;
+                min-height: 400px;
+            }
+            .game-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            .game-title {
+                font-size: 0.9rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #334155;
+        }
+        .status-badge {
+            background: #0f212e;
+            border-radius: 20px;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+        }
+        .game-card.active-card {
+            background: #1e3a5f;
+            border: 1px solid #3b82f6;
+            box-shadow: 0 0 12px #3b82f670;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="game-header">
+        <h1>ULTIMATE GAME STASH</h1>
+        <div class="badge">✨ unblocked · instant play · no login</div>
+    </div>
+
+    <!-- Game selection grid (all classic games) -->
+    <div class="game-grid" id="gameGridContainer"></div>
+
+    <!-- Active Game Display -->
+    <div class="gamezone" id="gameZone">
+        <div class="game-toolbar">
+            <div class="active-label">
+                <span>🎯 ACTIVE GAME</span>
+                <span id="currentGameName">Select a game</span>
+            </div>
+            <button class="fullscreen-btn" id="fullscreenToggleBtn">⛶ FULLSCREEN</button>
+        </div>
+        <div class="iframe-container" id="iframeContainer">
+            <div class="fallback-message" style="padding: 4rem; text-align: center;">
+                🕹️ Click any game card above to start playing instantly.<br>
+                All games are optimized & unblocked — enjoy!
+            </div>
+        </div>
+    </div>
+    <footer>
+        🚀 Game Stash — all games are hosted via CDN mirrors • play anywhere, no restrictions
+    </footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // GAME DATABASE (derived from provided html files)
+    // each entry contains: name, icon, iframe generator (dynamic)
+    // ensures original loading logic works as standalone embed.
+    // --------------------------------------------------------------
+    const GAMES = [
+        {
+            id: "topSpeedRacing",
+            title: "Top Speed Racing 3D",
+            icon: "🏎️💨",
+            description: "Highway drift racing",
+            // using original working loader: but we need to embed full html logic from clucds.html
+            // To guarantee perfect execution, we inject the original game container via srcdoc (full page)
+            getHTML: () => {
+                return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"><style>body{margin:0;overflow:hidden;background:#000;}canvas{width:100%;height:100%;display:block;}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@030a579edb1e14c9e4692e95b390519583644a2d/UCDS%20other%20version/TemplateData/style.css"><script src="https://rawcdn.githack.com/bubbls/UGS-Assets/030a579edb1e14c9e4692e95b390519583644a2d/UCDS%20other%20version/Build/TopSpeedRacing_n1.loader.js"><\/script><script>var canvas=document.createElement("canvas");canvas.id="unity-canvas";canvas.width=900;canvas.height=600;document.body.appendChild(canvas);var container=document.body;var config={dataUrl:"https://rawcdn.githack.com/bubbls/UGS-Assets/030a579edb1e14c9e4692e95b390519583644a2d/UCDS%20other%20version/Build/TopSpeedRacing_n1.data.unityweb",frameworkUrl:"https://rawcdn.githack.com/bubbls/UGS-Assets/030a579edb1e14c9e4692e95b390519583644a2d/UCDS%20other%20version/Build/TopSpeedRacing_n1.framework.js.unityweb",codeUrl:"https://rawcdn.githack.com/bubbls/UGS-Assets/030a579edb1e14c9e4692e95b390519583644a2d/UCDS%20other%20version/Build/TopSpeedRacing_n1.wasm.unityweb",companyName:"Top Speed Racing 3d",productName:"Top Speed Racing 3d",showBanner:function(){}};function unityShowBanner(){};createUnityInstance(canvas,config,function(p){}).then(function(){document.body.style.backgroundColor="#000";}).catch(alert);<\/script></head><body></body></html>`;
+            }
+        },
+        {
+            id: "slopePlus",
+            title: "Slope Plus",
+            icon: "⚫🔵",
+            description: "Rolling ball mayhem",
+            getHTML: () => {
+                return `<!DOCTYPE html><html><head><base href="https://cdn.jsdelivr.net/gh/gn-math/assets@51462750d29b68ac1e33887c1bf13d9c478d5ead/198/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"><style>body{margin:0;overflow:hidden;background:#000;}canvas{width:100%;height:100%;}</style><link rel="stylesheet" href="TemplateData/style.css"><script src="TemplateData/UnityProgress.js"><\/script><script src="Build/UnityLoader.js"><\/script><script>function mergeFiles(e){return new Promise((t,n)=>{let r=[];function o(i){if(i>=e.length){let a=new Blob(r),s=URL.createObjectURL(a);t(s);return}fetch(e[i]).then(e=>e.arrayBuffer()).then(e=>{r.push(e),o(i+1)}).catch(n)}o(0)})}function getParts(e,t,n){let r=[];for(let o=t;o<=n;o++)r.push(e+".part"+o);return r}window.onload=function(){mergeFiles(getParts("https://cdn.jsdelivr.net/gh/gn-math/assets@51462750d29b68ac1e33887c1bf13d9c478d5ead/198/Build/WEB1.2.1.data.unityweb",1,2)).then(e=>{UnityLoader.instantiate("gameContainer",{companyName:"Slope Plus",productName:"Slope Plus",dataUrl:e,wasmCodeUrl:"https://cdn.jsdelivr.net/gh/gn-math/assets@51462750d29b68ac1e33887c1bf13d9c478d5ead/198/Build/WEB1.2.1.wasm.code.unityweb",wasmFrameworkUrl:"https://cdn.jsdelivr.net/gh/gn-math/assets@51462750d29b68ac1e33887c1bf13d9c478d5ead/198/Build/WEB1.2.1.wasm.framework.unityweb",graphicsAPI:["WebGL 2.0"],backgroundColor:"#000000"},{});})};<\/script></head><body><div id="gameContainer" style="width:100vw;height:100vh;"></div></body></html>`;
+            }
+        },
+        {
+            id: "eightBall",
+            title: "8 Ball Classic",
+            icon: "🎱⚡",
+            description: "Billiards precision",
+            getHTML: () => {
+                return `<!DOCTYPE html><html><head><base href="https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main/8-ball-classic/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"><title>8 Ball Billiards</title><style>body{margin:0;background:#000;overflow:hidden;}canvas{display:block;margin:auto;}</style><script src="https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main/ytgame.js"><\/script><script>window.famobi_gameID = "8-ball-billiards-classic"; window.famobi_gameJS = ["assets/src/01phaser.js","assets/src/02Ball.js","assets/src/03contactListener.js","assets/src/04billiardPhysics.js","assets/src/05levelData.js","assets/src/06maths.js","assets/src/07vector2d.js","assets/src/08render.js","assets/src/09sound.js","assets/src/10effects.js","assets/src/11timer.js","assets/src/12load.js","assets/src/13mainMenu.js","assets/src/14setup.js","assets/src/15gameController.js","assets/src/16boot.js"];(function(d,u){var s=d.createElement('script');s.src=u+'html5games/gameapi/v1.js';d.head.appendChild(s)})(document,'https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main/8-ball-classic/');<\/script></head><body><div id="mygame" style="width:100vw;height:100vh;"></div></body></html>`;
+            }
+        },
+        {
+            id: "angryBirds",
+            title: "Angry Birds Classic",
+            icon: "🐦🔥",
+            description: "Slingshot chaos",
+            getHTML: () => {
+                return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"><style>body{margin:0;overflow:hidden;background:#1f1f20;}</style><script src="https://cdn.jsdelivr.net/gh/lee2sman/everyday@d45d601d2c4d60adf809a0b677c00b7d12aba7e9/96/TemplateData/UnityProgress.js"><\/script><script src="https://cdn.jsdelivr.net/gh/gertdoro/UnityExplorer@cffa09e09790018403c996d37adb6c4450e8f6c6/Runtime/birds/birds.js"><\/script><script>var gameInstance = UnityLoader.instantiate("gameContainer", "https://cdn.jsdelivr.net/gh/gertdoro/UnityExplorer@cffa09e09790018403c996d37adb6c4450e8f6c6/Runtime/birds/birds.json", {onProgress: UnityProgress});<\/script></head><body><div id="gameContainer" style="width:100%;height:100vh;"></div></body></html>`;
+            }
+        },
+        {
+            id: "bankRobbery2",
+            title: "Bank Robbery 2",
+            icon: "💰🔫",
+            description: "Heist action",
+            getHTML: () => {
+                return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"><link href="https://cdn.jsdelivr.net/gh/linkd1/g@e079e474647ea113968cdc140ca97380be6409af/BANKROBBERY2/TemplateData/style.css" rel="stylesheet"><style>body{margin:0;overflow:hidden;background:#0a0a0a;}</style><script src="https://cdn.jsdelivr.net/gh/linkd1/g@e079e474647ea113968cdc140ca97380be6409af/BANKROBBERY2/Build/BankRobbery2.loader.js"><\/script><script>var canvas=document.createElement("canvas");canvas.id="unity-canvas";document.body.appendChild(canvas);canvas.style.width="100%";canvas.style.height="100%";canvas.style.position="absolute";var config={dataUrl:"https://cdn.jsdelivr.net/gh/linkd1/g@e079e474647ea113968cdc140ca97380be6409af/BANKROBBERY2/Build/BankRobbery2.data.unityweb",frameworkUrl:"https://cdn.jsdelivr.net/gh/linkd1/g@e079e474647ea113968cdc140ca97380be6409af/BANKROBBERY2/Build/BankRobbery2.framework.js.unityweb",codeUrl:"https://cdn.jsdelivr.net/gh/linkd1/g@e079e474647ea113968cdc140ca97380be6409af/BANKROBBERY2/Build/BankRobbery2.wasm.unityweb"};createUnityInstance(canvas,config,function(){}).catch(console.warn);<\/script></head><body></body></html>`;
+            }
+        },
+        {
+            id: "smashHit",
+            title: "Smash Hit",
+            icon: "💎🔨",
+            description: "Glass-breaking journey",
+            getHTML: () => {
+                return `<!DOCTYPE html><html><head><base href="https://cdn.jsdelivr.net/gh/greeniYT/y@main/smashhit/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"><style>body{margin:0;overflow:hidden;background:#070c23;}</style><script src="js/unityloader.js"><\/script><script>var gameInstance = UnityLoader.instantiate("gameContainer", "https://cdn.jsdelivr.net/gh/greeniYT/y@main/shofficial/Build/Smash-Hit2.json",{onProgress:function(){}});<\/script></head><body><div id="gameContainer" style="width:100%;height:100vh;"></div></body></html>`;
+            }
+        },
+        {
+            id: "soccerRandom",
+            title: "Soccer Random",
+            icon: "⚽🎲",
+            description: "Funny physics soccer",
+            getHTML: () => {
+                return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"><title>Soccer Random</title><style>body{margin:0;overflow:hidden;background:#0a2f2a;}</style><link rel="stylesheet" href="https://471058263-725410472258601738.preview.editmysite.com/uploads/b/139890129-510930859892590631/files/style.css"><script src="https://471058263-725410472258601738.preview.editmysite.com/uploads/b/139890129-510930859892590631/files/box2d.wasm.js"><\/script><script src="https://471058263-725410472258601738.preview.editmysite.com/uploads/b/139890129-510930859892590631/files/scripts/main.js" type="module"><\/script></head><body><div id="gameRoot" style="width:100%;height:100vh;"></div></body></html>`;
+            }
+        },
+        {
+            id: "rooftopSnipers",
+            title: "Rooftop Snipers",
+            icon: "🔫🏢",
+            description: "2P silly shooting",
+            getHTML: () => {
+                return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"><style>body{margin:0;background:#0a0f1f;overflow:hidden;}</style><script src="https://cdn.jsdelivr.net/gh/lee2sman/everyday@d45d601d2c4d60adf809a0b677c00b7d12aba7e9/96/TemplateData/UnityProgress.js"><\/script><script src="https://cdn.jsdelivr.net/gh/NovaAppsInc/fracital-proxy@808c643ed7924cfb696a68ccdd9d2b97c12a4bee/g/rooftop-snipers/UnityLoader.js"><\/script><script>var gameInstance = UnityLoader.instantiate("gameContainer", "https://cdn.jsdelivr.net/gh/NovaAppsInc/fracital-proxy@808c643ed7924cfb696a68ccdd9d2b97c12a4bee/g/rooftop-snipers/rooftop-snipers.json",{onProgress:UnityProgress});<\/script></head><body><div id="gameContainer" style="width:100%;height:100vh;"></div></body></html>`;
+            }
+        }
+    ];
+
+    // Helper: inject game into iframe via srcdoc (complete isolation & functionality)
+    let activeIframe = null;
+    const iframeContainer = document.getElementById("iframeContainer");
+    const currentGameNameSpan = document.getElementById("currentGameName");
+
+    function loadGame(gameObj) {
+        // clear container
+        while (iframeContainer.firstChild) {
+            iframeContainer.removeChild(iframeContainer.firstChild);
+        }
+        const iframe = document.createElement("iframe");
+        iframe.className = "game-iframe";
+        iframe.setAttribute("allowfullscreen", "true");
+        iframe.setAttribute("allow", "autoplay; fullscreen;");
+        iframe.setAttribute("sandbox", "allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-pointer-lock allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation");
+        // use srcdoc to embed raw game HTML
+        const gameHtml = gameObj.getHTML();
+        iframe.srcdoc = gameHtml;
+        iframeContainer.appendChild(iframe);
+        activeIframe = iframe;
+        currentGameNameSpan.innerText = gameObj.title;
+        
+        // Highlight active card in grid
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.classList.remove('active-card');
+            if (card.getAttribute('data-id') === gameObj.id) {
+                card.classList.add('active-card');
+            }
+        });
+    }
+
+    // fullscreen logic for the gamezone
+    const fullscreenBtn = document.getElementById("fullscreenToggleBtn");
+    const gameZone = document.getElementById("gameZone");
+
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            gameZone.requestFullscreen().catch(err => {
+                console.warn("Fullscreen error:", err);
+            });
+        } else {
+            document.exitFullscreen();
+        }
+    }
+    fullscreenBtn.addEventListener("click", toggleFullscreen);
+    
+    // Build dynamic grid
+    const gridContainer = document.getElementById("gameGridContainer");
+    function buildGameGrid() {
+        gridContainer.innerHTML = "";
+        GAMES.forEach(game => {
+            const card = document.createElement("div");
+            card.className = "game-card";
+            card.setAttribute("data-id", game.id);
+            card.innerHTML = `
+                <div class="game-icon">${game.icon}</div>
+                <div class="game-title">${game.title}</div>
+                <div class="game-dev">${game.description}</div>
+            `;
+            card.addEventListener("click", (e) => {
+                e.preventDefault();
+                loadGame(game);
+            });
+            gridContainer.appendChild(card);
+        });
+        // Optionally select first game as default? better keep neutral.
+    }
+    
+    buildGameGrid();
+
+    // Extra memory: ensure that on resize, iframe adjusts (CSS handles)
+    window.addEventListener('resize', () => {
+        if (activeIframe) {
+            activeIframe.style.height = "100%";
+        }
+    });
+    
+    // For the game "slope plus" base url fix - we already set in srcdoc but ensures compatibility
+    console.log("Game Stash Ready — " + GAMES.length + " unblocked titles loaded");
+</script>
+</body>
+</html>

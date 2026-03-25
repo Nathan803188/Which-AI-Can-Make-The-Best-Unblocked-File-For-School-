@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Ultimate Unblocked Arcade</title>
+    <style>
+        :root {
+            --bg-color: #0f0f13;
+            --nav-bg: #1a1a24;
+            --accent: #00ffcc;
+            --text-main: #ffffff;
+            --text-muted: #888899;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        /* Sidebar Navigation */
+        #sidebar {
+            width: 250px;
+            background-color: var(--nav-bg);
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid #2a2a35;
+            z-index: 10;
+        }
+
+        #sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #2a2a35;
+        }
+
+        #sidebar-header h1 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        #game-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 10px 0;
+            list-style: none;
+        }
+
+        .game-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 15px 20px;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .game-btn:hover {
+            color: var(--text-main);
+            background-color: #252533;
+            border-left: 3px solid var(--accent);
+        }
+
+        .game-btn.active {
+            color: var(--text-main);
+            background-color: #2a2a3a;
+            border-left: 3px solid var(--accent);
+            font-weight: bold;
+        }
+
+        /* Game Container */
+        #main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        #toolbar {
+            height: 50px;
+            background-color: var(--nav-bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 2px solid #2a2a35;
+        }
+
+        #current-game-title {
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .action-btn {
+            background-color: var(--accent);
+            color: #000;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        .action-btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Iframe styling */
+        #game-frame {
+            width: 100%;
+            height: calc(100vh - 50px);
+            border: none;
+            background-color: #000;
+        }
+
+        /* Custom Scrollbar for Sidebar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--nav-bg); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333344; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent); 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <div id="sidebar-header">
+            <h1>Arcade Engine</h1>
+        </div>
+        <ul id="game-list">
+            <li><button class="game-btn" onclick="loadGame('clucds.html', 'Top Speed Racing 3D', this)">Top Speed Racing 3D</button></li>
+            <li><button class="game-btn" onclick="loadGame('clslopeplus.html', 'Slope Plus', this)">Slope Plus</button></li>
+            <li><button class="game-btn" onclick="loadGame('cl8ballclassic.html', '8 Ball Classic', this)">8 Ball Classic</button></li>
+            <li><button class="game-btn" onclick="loadGame('clangrybirds.html', 'Angry Birds', this)">Angry Birds</button></li>
+            <li><button class="game-btn" onclick="loadGame('clbankrobbery2.html', 'Bank Robbery 2', this)">Bank Robbery 2</button></li>
+            <li><button class="game-btn" onclick="loadGame('Smash Hit Ripoff.html', 'Smash Hit', this)">Smash Hit</button></li>
+            <li><button class="game-btn" onclick="loadGame('clsoccerrandomgood.html', 'Soccer Random', this)">Soccer Random</button></li>
+            <li><button class="game-btn" onclick="loadGame('clrooftopsnipers.html', 'Rooftop Snipers', this)">Rooftop Snipers</button></li>
+            <li><button class="game-btn" onclick="loadGame('clfnfasdf.html', 'FNF: ASDF Muffin', this)">FNF: ASDF Muffin</button></li>
+        </ul>
+    </div>
+
+    <div id="main-content">
+        <div id="toolbar">
+            <span id="current-game-title">Select a game from the menu</span>
+            <div>
+                <button class="action-btn" onclick="reloadFrame()">Reload Game</button>
+                <button class="action-btn" onclick="fullscreenFrame()">Fullscreen</button>
+            </div>
+        </div>
+        <iframe id="game-frame" src="" allowfullscreen="true" scrolling="no"></iframe>
+    </div>
+
+    <script>
+        const frame = document.getElementById('game-frame');
+        const titleLabel = document.getElementById('current-game-title');
+        const buttons = document.querySelectorAll('.game-btn');
+
+        // Load a game into the iframe
+        function loadGame(filename, title, btnElement) {
+            frame.src = filename;
+            titleLabel.innerText = "Playing: " + title;
+            
+            // Update active state on buttons
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if(btnElement) {
+                btnElement.classList.add('active');
+            }
+            
+            // Remove focus from button so spacebar doesn't trigger it during gameplay
+            btnElement.blur();
+        }
+
+        // Toolbar actions
+        function reloadFrame() {
+            if (frame.src) frame.src = frame.src;
+        }
+
+        function fullscreenFrame() {
+            if (frame.requestFullscreen) {
+                frame.requestFullscreen();
+            } else if (frame.mozRequestFullScreen) { /* Firefox */
+                frame.mozRequestFullScreen();
+            } else if (frame.webkitRequestFullscreen) { /* Chrome, Safari and Opera */
+                frame.webkitRequestFullscreen();
+            } else if (frame.msRequestFullscreen) { /* IE/Edge */
+                frame.msRequestFullscreen();
+            }
+        }
+
+        // Auto-load the first game on startup
+        window.onload = () => {
+            if (buttons.length > 0) {
+                buttons[0].click();
+            }
+        };
+    </script>
+
+</body>
+</html>
